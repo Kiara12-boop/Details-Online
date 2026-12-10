@@ -110,11 +110,11 @@ include 'includes/frame.php';
 </style>
 
 <main class="container-fluid px-3 px-md-4 py-4">
-  <h2 class="fw-bold fs-2 mb-3">List:</h2>
+  <h2 class="fw-bold fs-2 mb-3">List Orders:</h2>
 
   <div class="d-flex flex-column gap-4">
-    <?php foreach ($orders as $idx => $order): ?>
-      <?php $collapseId = 'orderProgress_' . $idx; ?>
+    <?php foreach ($orders as $order): ?>
+      <?php $collapseId = 'orderProgress_'?>
 
       <div
         class="order-card"
@@ -138,10 +138,6 @@ include 'includes/frame.php';
         <div class="d-flex flex-column gap-3">
           <?php foreach ($order['items'] as $item): ?>
             <div class="d-flex align-items-start gap-3 gap-md-4">
-              <div class="order-thumb">
-                <div class="wire-img-box"></div>
-              </div>
-
               <div>
                 <div class="fs-3 lh-sm mb-1"><?= htmlspecialchars($item['nama']) ?></div>
                 <table class="order-spec">
