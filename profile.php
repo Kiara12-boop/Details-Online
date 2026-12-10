@@ -4,12 +4,12 @@ $activePage = 'profile';
 $pageTitle  = 'Profile';
 
 $profile = $_SESSION['profile'] ?? [
-    'username' => 'Username123',
-    'email'    => '',
-    'phone'    => '',
-    'dd'       => '',
-    'mm'       => '',
-    'yyyy'     => '',
+    'username' => 'User_name',
+    'email'    => 'user_email@gmail.com',
+    'phone'    => '0812-3456-1234',
+    'dd'       => '1',
+    'mm'       => '1',
+    'yyyy'     => '2001',
     'gender'   => 'Man',
     'avatar'   => '',
 ];
@@ -63,19 +63,29 @@ include 'includes/frame.php';
 <style>
   .p-avatar {
     width: 180px; height: 180px; border-radius: 50%;
-    background: #c7cfd6; display: flex; align-items: center; justify-content: center;
+    background: #ffd0a6; display: flex; align-items: center; justify-content: center;
     overflow: hidden;
   }
+
   .p-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .p-input { background: #c7cfd6; border: none; border-radius: 12px; height: 42px; }
-  .p-input:focus { background: #bcc5cd; box-shadow: none; }
-  .p-date { width: 72px; height: 48px; border: 2px solid #6e6e6e; border-radius: 10px; text-align: center; }
+
+  .p-input { background: #ffd0a6; border: 2px solid #000; color: #000; border-radius: 12px; height: 42px; }
+
+  .p-input:focus { background: #f7ad6d; box-shadow: none; }
+
+  .p-date { width: 72px; height: 48px; border: 2px solid #000000; background: #ffd0a6; border-radius: 10px; text-align: center; }
+
+  .p-date:focus { border-color: #000; background: #ffd0a6; border-width: 2.5px; font-weight: 600;}
+
   .p-gender {
-    min-width: 80px; height: 48px; border: 2px solid #6e6e6e; border-radius: 10px;
-    background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    min-width: 80px; height: 48px; border: 2px solid #383737; border-radius: 10px;
+    background: #ffd0a6; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .btn-check:checked + .p-gender { border-color: #000; border-width: 2.5px; font-weight: 600; }
+
+  .btn-check:checked + .p-gender { border-color: #000; border-width: 2.5px; font-weight: 600;}
+
   .p-addr { border: 2px solid #000; border-radius: 10px; padding: 10px 14px; flex: 1; }
+
   .p-save {
     width: 110px; height: 88px; border: 2px solid #8a8e91; border-radius: 12px;
     background: #fff; font-size: 1.1rem; line-height: 1.2;
@@ -94,7 +104,7 @@ include 'includes/frame.php';
           <?php if ($profile['avatar']): ?>
             <img src="<?= htmlspecialchars($profile['avatar']) ?>" alt="Avatar">
           <?php else: ?>
-            LOGO
+            Profile Picture
           <?php endif; ?>
         </div>
       </div>

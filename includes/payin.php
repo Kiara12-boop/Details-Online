@@ -2,7 +2,6 @@
 session_start();
 require_once 'order_show.php';
 
-// Ganti dengan nama/path file gambarmu, misal: 'qris.png' atau 'uploads/qris.jpg'
 $qrisImg = 'http://localhost/works/details-online/img/the_qr.png';
 
 $orderCode   = trim($_GET['order_id'] ?? '');
@@ -10,32 +9,10 @@ $order       = null;
 $displayCode = $orderCode !== '' ? $orderCode : 'PREVIEW-001';
 $totalHarga  = 0;
 
-try {
-    $order = findOrderByCode($orderCode);
-    if ($order) {
-        $displayCode = $order['order_code'];
-        $totalHarga  = (int) $order['total_harga'];
-    }
-} catch (Throwable $e) {
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_paid'])) {
-    if ($order) {
-        try {
-            markOrderPaid($order['order_code']);
-        } catch (Throwable $e) {
-        }
-        header('Location: paid.php?order_id=' . urlencode($order['order_code']));
-        exit;
-    }
-    header('Location: paid.php');
-    exit;
-}
 ?>
-<!DOCTYPE html>
-<html lang="id">
+
+<html>
 <head>
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Payment Process - QRIS</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -51,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_paid'])) {
     }
 
     .pay-topbar {
-      background-color: #c7cfd6;
+      background-color: #804e32;
       padding: 18px 28px;
       display: flex;
       align-items: center;
@@ -93,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_paid'])) {
     }
 
     .btn-paid {
-      background-color: #c7cfd6;
+      background-color: #ffc981;
       color: #000000;
       border: none;
       border-radius: 16px;
@@ -157,9 +134,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_paid'])) {
         </div>
         <div class="small text-muted mt-2">
           Order: <strong><?= htmlspecialchars($displayCode) ?></strong>
-          <?php if ($totalHarga > 0): ?>
-            &bull; Total: <strong>Rp. <?= number_format($totalHarga, 0, ',', '.') ?></strong>
-          <?php endif; ?>
         </div>
       </div>
 
@@ -170,14 +144,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_paid'])) {
         </p>
 
         <div id="countdownTimer" class="timer-text mb-4">05:00</div>
-        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D" target="_blank" rel="noopener noreferrer">Pay here</a>
         <form method="POST" class="d-flex justify-content-center justify-content-md-end">
-          <button type="submit" name="confirm_paid" value="1" class="btn-paid">
+          <button type="button" onclick="isPaid()" name="confirm_paid" value="1" class="btn-paid">
             <span>I have paid</span>
-            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-              <polygon points="4,4 32,18 4,32 10,18" fill="#5fb3a2" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-            </svg>
           </button>
+          <script>
+            function isPaid(){
+              window.location.href = "paid.php";
+            }
+          </script>
         </form>
       </div>
     </div>

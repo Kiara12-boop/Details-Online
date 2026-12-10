@@ -1,37 +1,111 @@
 <?php
 session_start();
-require_once 'includes/prod_show.php';
 
 $activePage   = 'store';
-$pageTitle    = 'Store - Bagian Flooring';
-$categorySlug = trim($_GET['kategori'] ?? 'flooring');
+$pageTitle    = 'Store';
+$categorySlug = trim($_GET['kategori'] ?? '');
 
-$categories = [
-    'Vinyl Plank',
-    'SPC Flooring',
-    'Parquet Kayu',
-    'WPC Decking',
-    'Laminate',
-    'Floor Tile',
-    'Carpet Tile',
-    'Rubber Mat',
-    'Epoxy Floor',
-    'Aksesoris',
-];
-
-$products = [];
-try {
-    $products = getAllProducts($categorySlug !== '' ? $categorySlug : null);
-    if (!$products) {
-        $products = getAllProducts(null);
-    }
-} catch (Throwable $e) {
-    $products = [
-        ['kode' => 'test1', 'nama' => 'Nama Produk 1', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 0],
-        ['kode' => 'wall5', 'nama' => 'Nama Produk 2', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 0],
-        ['kode' => 'ABC125', 'nama' => 'Nama Produk 3', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
-        ['kode' => 'ABC126', 'nama' => 'Nama Produk 4', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333],
+switch ($categorySlug) {
+  case 'wall-panel' :
+    $categories = [
+      'WPC',
+      'Wallboard',
+      'Wall-marble',
+      'Other'
     ];
+
+      $products = [
+      ['kode' => 'set 1', 'nama' => 'WPC catalog', 'type' => 'WPC', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
+      ['kode' => 'set 2', 'nama' => 'Wallboards set', 'type' => 'Wallboard', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'set 3', 'nama' => 'Wall-marble catalog', 'type' => 'Wall-marble', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
+      ['kode' => 'set 4', 'nama' => 'Other', 'type' => 'Other', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
+    ];
+
+    break;
+
+  case 'acc' :
+    $categories = [
+      'Wood',
+      'Small',
+      'Molding',
+      'Other'
+    ];
+
+      $products = [
+      ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000],
+      ['kode' => 'set 2', 'nama' => 'Siku Besi', 'type' => 'Small', 'panjang_lebar' => '240cm x 3cm', 'harga' => 340000],
+      ['kode' => 'set 3', 'nama' => 'Molding Lis', 'type' => 'Molding', 'panjang_lebar' => '290cm x 6cm', 'harga' => 150000],
+      ['kode' => 'set 4', 'nama' => 'Tree pusher', 'type' => 'Other', 'panjang_lebar' => '180cm x 60cm', 'harga' => 222333]
+    ];
+
+    break;
+
+  case 'Lainnya':
+    $categories = [
+      'Lem',
+      'Brackets',
+      'Foam roll',
+      'Other'
+    ];
+
+      $products = [
+      ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
+      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
+      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
+    ];
+
+    break;
+  
+  case 'flooring':
+      $categories = [
+      'Vinyl Plank',
+      'SPC Flooring',
+      'Parquet Kayu',
+      'WPC Decking',
+      'Laminate',
+      'Floor tiles',
+      'Carpet Tile',
+      'Rubber Mat',
+      'Epoxy Floor',
+      'Aksesoris'];
+
+      $products = [
+      ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
+      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
+      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
+    ];
+
+    break;
+  
+  default:
+  $categories = [
+    'Flooring',
+    'Aksesoris',
+    'Wallpanel',
+    'Lainnya'
+  ];
+
+  $products = [
+      ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
+      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
+      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333],
+      ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
+      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
+      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333],
+      ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000],
+      ['kode' => 'set 2', 'nama' => 'Siku Besi', 'type' => 'Small', 'panjang_lebar' => '240cm x 3cm', 'harga' => 340000],
+      ['kode' => 'set 3', 'nama' => 'Molding Lis', 'type' => 'Molding', 'panjang_lebar' => '290cm x 6cm', 'harga' => 150000],
+      ['kode' => 'set 4', 'nama' => 'Tree pusher', 'type' => 'Other', 'panjang_lebar' => '180cm x 60cm', 'harga' => 222333],
+      ['kode' => 'set 1', 'nama' => 'WPC catalog', 'type' => 'WPC', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
+      ['kode' => 'set 2', 'nama' => 'Wallboards set', 'type' => 'Wallboard', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'set 3', 'nama' => 'Wall-marble catalog', 'type' => 'Wall-marble', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
+      ['kode' => 'set 4', 'nama' => 'Other', 'type' => 'Other', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
+  ];
+  break;
 }
 
 include 'includes/frame.php';
@@ -49,14 +123,14 @@ include 'includes/frame.php';
     background: transparent;
     border: none;
     font-size: 1.85rem;
-    color: #7c8082;
+    color: #6e3a07;
     line-height: 1;
     cursor: pointer;
     padding: 4px;
   }
 
   .filter-btn:hover {
-    color: #000000;
+    color: rgba(0, 0, 0, 0.56);
   }
 
   .product-title {
@@ -88,11 +162,10 @@ include 'includes/frame.php';
     right: 24px;
     width: 360px;
     max-width: calc(100% - 32px);
-    background-color: #cbd2d8;
-    border: 2px solid #7c8082;
+    background-color: #f9be6a;
+    border: 2px solid #000000;
     padding: 18px 20px;
     z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
   }
 
   .filter-popover.show {
@@ -123,7 +196,7 @@ include 'includes/frame.php';
 </style>
 
 <div class="browse-toolbar">
-  <h2 class="fw-bold fs-3 m-0">Flooring - All Types</h2>
+  <h2 class="fw-bold fs-3 m-0">All Types</h2>
   <button type="button" id="toggleFilterBtn" class="filter-btn" aria-label="Filter dan Sort">
     <i class="bi bi-funnel-fill"></i>
   </button>
@@ -175,7 +248,7 @@ include 'includes/frame.php';
         $itemUkuran = (string) ($item['panjang_lebar'] ?? 'cm x cm');
       ?>
       <div
-        class="col-6 product-item"
+        class="col-12 col-md-6 product-item"
         data-type="<?= htmlspecialchars($itemType) ?>"
         data-name="<?= htmlspecialchars($item['nama']) ?>"
         data-price="<?= (int) $item['harga'] ?>"
@@ -185,7 +258,7 @@ include 'includes/frame.php';
           <div class="product-title"><?= htmlspecialchars($item['nama']) ?></div>
           <span class="product-type-badge"><?= htmlspecialchars($itemType) ?></span>
           <div class="product-meta">
-            <div>Floor tiles, <?= htmlspecialchars($itemUkuran) ?></div>
+            <div><?= htmlspecialchars($itemUkuran) ?></div>
             <div>Motif tersedia: 10</div>
             <div>In Stock: 1234</div>
             <div class="fw-semibold mt-1">Rp. <?= number_format((int) $item['harga'], 0, ',', '.') ?></div>

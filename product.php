@@ -1,20 +1,11 @@
 <?php
-session_start();
-require_once 'includes/prod_show.php';
 
 $kode = trim($_GET['kode'] ?? 'test1');
-$product = null;
-$dbError = null;
-
-try {
-    $product = findProductByCode($kode);
-} catch (Throwable $e) {
-    $dbError = 'Gagal mengambil data produk dari database.';
-}
+$product = ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000];
 
 $activePage = 'store';
 $pageTitle  = $product
-    ? 'Store / ' . ucfirst((string) $product['category_slug']) . ' / ' . $product['kode']
+    ? 'Store / ' . ucfirst((string) $product['type']) . ' / ' . $product['kode']
     : 'Produk Tidak Ditemukan';
 
 include 'includes/frame.php';
@@ -122,27 +113,26 @@ include 'includes/frame.php';
     <h2 class="fw-bold fs-2 mb-3"><?= htmlspecialchars($product['nama']) ?></h2>
     <div class="position-relative mb-3">
       <div id="productGallery" class="gallery-strip">
-        <div class="image-wrapper">
-          <img src="http://localhost/works/details-online/img/stuff/Yajo.jpg" alt="picture">  
+        <div class="image-wrapper py-2">
+          <img src="http://localhost/works/dets/img/stuff/siku.jpg" alt="picture">  
         </div>
-        <div class="image-wrapper">
-          <img src="http://localhost/works/details-online/img/stuff/Yajo1.jpg" alt="picture">  
+        <div class="image-wrapper py-2">
+          <img src="http://localhost/works/dets/img/stuff/Yajo.jpg" alt="picture">  
         </div>
-        <div class="image-wrapper">
-          <img src="http://localhost/works/details-online/img/stuff/Yajo2.jpg" alt="picture">  
+        <div class="image-wrapper py-2">
+          <img src="http://localhost/works/dets/img/stuff/Yajo1.jpg" alt="picture">  
         </div>
-        <div class="image-wrapper">
-          <img src="http://localhost/works/details-online/img/stuff/Yajo3.jpg" alt="picture">  
+        <div class="image-wrapper py-2">
+          <img src="http://localhost/works/dets/img/stuff/Yajo2.jpg" alt="picture">  
+        </div>
+        <div class="image-wrapper py-2">
+          <img src="http://localhost/works/dets/img/stuff/Yajo3.jpg" alt="picture">  
         </div>
       </div>
       <button type="button" id="nextSlideBtn" class="gallery-next-btn" aria-label="Geser gambar">
         <i class="bi bi-arrow-right"></i>
       </button>
     </div>
-
-    <?php if (!empty($product['subtitle'])): ?>
-      <div class="fs-5 mb-3"><?= htmlspecialchars($product['subtitle']) ?></div>
-    <?php endif; ?>
 
     <div class="row gy-3 align-items-start mb-4">
       <div class="col-12 col-md-5 col-lg-4">
@@ -151,27 +141,27 @@ include 'includes/frame.php';
           <tr>
             <td class="spec-label">Panjang x Lebar:</td>
             <td class="spec-colon">:</td>
-            <td><?= htmlspecialchars((string) ($product['panjang_lebar'] ?? 'cm x cm')) ?></td>
+            <td><?= htmlspecialchars(($product['panjang_lebar']))?></td>
           </tr>
           <tr>
             <td class="spec-label">Tinggi</td>
             <td class="spec-colon">:</td>
-            <td><?= htmlspecialchars((string) ($product['tinggi'] ?? 'cm')) ?></td>
+            <td>290 cm</td>
           </tr>
           <tr>
             <td class="spec-label">Berat</td>
             <td class="spec-colon">:</td>
-            <td><?= htmlspecialchars((string) ($product['berat'] ?? 'kg')) ?></td>
+            <td>3 Kg</td>
           </tr>
           <tr>
             <td class="spec-label">Tebal</td>
             <td class="spec-colon">:</td>
-            <td><?= htmlspecialchars((string) ($product['tebal'] ?? 'mm')) ?></td>
+            <td>2 mm</td>
           </tr>
           <tr>
-            <td class="spec-label">Attr</td>
+            <td class="spec-label">Attribute</td>
             <td class="spec-colon">:</td>
-            <td><?= htmlspecialchars((string) ($product['attr_info'] ?? '')) ?></td>
+            <td>Terbuat dari PVC, dilapisi cover pola kayu yang boleh dikostumisasi.</td>
           </tr>
         </table>
       </div>
@@ -188,9 +178,7 @@ include 'includes/frame.php';
             <td class="spec-colon">:</td>
             <td>
               <ul class="list-unstyled mb-0">
-                <?php foreach ($product['materials_list'] as $mat): ?>
-                  <li>&bull; <?= htmlspecialchars($mat) ?></li>
-                <?php endforeach; ?>
+                PVC, Serat Kayu
               </ul>
             </td>
           </tr>
@@ -212,11 +200,9 @@ include 'includes/frame.php';
     <section class="mb-5">
       <h3 class="fs-3 fw-normal mb-2">Deskripsi:</h3>
       <div class="fs-4">
-      <?php foreach ($product['paragraphs'] as $index => $para): ?>
-        <p class="<?= $index === count($product['paragraphs']) - 1 ? 'mb-0' : 'mb-3' ?>" style="line-height: 1.5;">
-          <?= htmlspecialchars($para) ?>
-        </p>
-      <?php endforeach; ?>
+        Deskripsi is here,<br>
+        Berbentuk paragraf,<br>
+        Ini seharusnya 3 baris.
       </div>
     </section>
 

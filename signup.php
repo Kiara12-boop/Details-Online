@@ -83,11 +83,11 @@
 
   <main class="container py-4 py-md-5">
     <div class="row align-items-center justify-content-center g-4">
-      <div class="col-md-4 text-center d-none d-md-block">
+      <div class="col-md-4 text-center">
         <div class="logo">
           <img src="img/logo.png" alt="Logo">
         </div>
-        <div class="fw-bold fs-4 mt-3">Toko Karpettery</div>
+        <div class="fw-bold fs-4 mt-3">Toko Karpet & Wallpaper</div>
       </div>
 
       <div class="col-12 col-md-7 col-lg-6">
@@ -103,7 +103,7 @@
           <div class="mb-3">
             <label class="form-label fs-5 mb-1">Verification code:</label>
             <div class="d-flex align-items-center gap-3">
-              <input type="text" id="code" name="code" class="form-control wire-input" style="max-width: 310px;">
+              <input type="text" id="code" name="code" class="form-control wire-input" placeholder="Fill with anything" style="max-width: 310px;">
               <i class="bi bi-check-circle-fill check-verified" title="Verified"></i>
             </div>
           </div>
@@ -141,15 +141,6 @@
             <button type="submit" class="btn btn-wire">Sign Up</button>
           </div>
         </form>
-        <div id="signupSuccessBox" class="alert alert-success d-none mt-3" style="max-width: 420px;">
-        <div class="fw-bold mb-1">Pendaftaran berhasil!</div>
-        <div class="small mb-2">
-          Mengalihkan ke Home Page dalam <span id="redirectCountdown">2</span> detik...
-        </div>
-        <a id="goHomeNowLink" href="home.php" class="btn btn-sm btn-dark">
-        Lanjut ke Home Page sekarang
-        </a>
-      </div>
       </div>
     </div>
   </main>
@@ -165,32 +156,14 @@
       const data = new FormData(form);
       const password = data.get("password");
       const verifyPassword = data.get("verifyPassword");
+      const email     = data.get("email");
+      const username  = data.get("username");
+      const phone     = data.get("phone");
+
+      const birthdate = '${data.get("yyyy")}-${String(data.get("mm"))-${String(data.get("dd"))';
 
       if (password !== verifyPassword) {
         alertBox.textContent = "Password dan Verify Password tidak sama.";
-        alertBox.classList.remove("d-none");
-        return;
-      }
-
-      const birthdate = `${data.get("yyyy")}-${String(data.get("mm")).padStart(2, "0")}-${String(data.get("dd")).padStart(2, "0")}`;
-
-      const payload = {
-        email: data.get("email"),
-        username: data.get("username"),
-        phone: data.get("phone"),
-        birthdate,
-        password
-      };
-
-      const res = await fetch("signUp_process.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-
-      const result = await res.json();
-      if (!result.ok) {
-        alertBox.textContent = result.message || "Registrasi gagal.";
         alertBox.classList.remove("d-none");
         return;
       }

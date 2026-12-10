@@ -204,7 +204,7 @@ button {
 
   <div class="app-shell">
     <aside class="sidebar">
-      <a href="home.php" class="brand-box">ND</a>
+      <a href="home.php" class="brand-box">Toko</a>
       <nav>
         <a href="home.php" class="side-link <?= $activePage === 'home' ? 'active' : '' ?>">Home</a>
         <a href="store.php" class="side-link <?= $activePage === 'store' ? 'active' : '' ?>">Store</a>

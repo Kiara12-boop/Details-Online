@@ -2,7 +2,6 @@
 session_start();
 $orderCode = trim($_GET['order_id'] ?? '');
 ?>
-<!DOCTYPE html>
 <html>
 <head>
   <title>Payment Finish</title>
@@ -19,7 +18,7 @@ $orderCode = trim($_GET['order_id'] ?? '');
     }
 
     .finish-topbar {
-      background-color: #c7cfd6;
+      background-color: #8b5221;
       padding: 18px 28px;
       display: flex;
       align-items: center;
@@ -44,7 +43,7 @@ $orderCode = trim($_GET['order_id'] ?? '');
     }
 
     .btn-back-home {
-      background-color: #c7cfd6;
+      background-color: #f87e4a;
       color: #000000;
       border: none;
       border-radius: 999px;
@@ -57,7 +56,7 @@ $orderCode = trim($_GET['order_id'] ?? '');
     }
 
     .btn-back-home:hover {
-      background-color: #b5bec7;
+      background-color: #c75c22;
       color: #000000;
     }
 
@@ -112,11 +111,8 @@ $orderCode = trim($_GET['order_id'] ?? '');
     </div>
 
     <div class="d-flex justify-content-end mt-4">
-      <a href="http://localhost/works/details-online/home.php" class="btn-back-home">
+      <a href="http://localhost/works/dets/home.php" class="btn-back-home">
         <span>Back to Home</span>
-        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-          <polygon points="5,4 33,18 5,32 11,18" fill="#5fb3a2" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
       </a>
     </div>
   </main>
