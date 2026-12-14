@@ -22,6 +22,13 @@ $username   = $_SESSION['username'] ?? 'Username123';
       min-height: 100vh;
     }
 
+    .photo {
+      color: #000;
+      border-radius: 5%;
+      text-align: center;
+      background-color: #550b055e;
+    }
+
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -43,7 +50,7 @@ $username   = $_SESSION['username'] ?? 'Username123';
       justify-content: center;
       font-size: 2rem;
       font-weight: 700;
-      color: #000000;
+      color: #ffff;
       text-decoration: none;
     }
 

@@ -26,12 +26,10 @@ include 'includes/frame.php';
   .dev-photo {
     width: 165px;
     height: 200px;
-    border: 10%;
-    background-color: #c7e6ec;
+    border-radius: 7%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #222222;
     overflow: hidden;
     flex-shrink: 0;
   }
@@ -46,9 +44,9 @@ include 'includes/frame.php';
     position: fixed;
     right: 24px;
     bottom: 24px;
-    background-color: #14af0c;
+    background-color: #5a3210;
     color: #ffffff;
-    border: 4px solid #489a4a;
+    border: 4px solid #5f2b06;
     border-radius: 999px;
     padding: 12px 24px;
     display: inline-flex;
@@ -57,14 +55,14 @@ include 'includes/frame.php';
   }
 
   .floating-chat-btn:hover {
-    background-color: #2d9d45;
+    background-color: #b6510d;
     color: #ffffff;
     transform: translateY(-2px);
   }
 </style>
 
 <main class="container-fluid px-3 px-md-4 py-4">
-  <h2 class="fw-bold fs-3 mb-4">Tentang Developer</h2>
+  <h2 class="fw-bold fs-1 mb-4">Tentang Developer</h2>
 
   <div class="dev-card">
     <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-4">
@@ -73,15 +71,13 @@ include 'includes/frame.php';
       </div>
 
       <!-- Nama & Detail Developer -->
-      <div class="fw-bold flex-grow-1 text-center text-md-start">
-        <h3 class="fs-2 mb-1">Developer Card</h3>
-        Nama: <?= htmlspecialchars($developer['nama']) ?>
-        <br><br>
-        Role: <?= htmlspecialchars($developer['role']) ?>
-        <br><br>
-        NIM: <?= htmlspecialchars($developer['NIM']) ?>
-        <br><br>
-        Prodi: <?= htmlspecialchars($developer['prodi']) ?>
+      <div class="fw-bold flex-grow-1 text-md-start fs-5">
+        <div class="fs-2 mb-1">Developer Card</div>
+        Nama: <?= htmlspecialchars($developer['nama']) ?><br>
+        Role: <?= htmlspecialchars($developer['role']) ?><br>
+        Full stack: HTML, CSS, PHP, Javascript, Bootstrap<br>
+        NIM: <?= htmlspecialchars($developer['NIM']) ?><br>
+        Prodi: <?= htmlspecialchars($developer['prodi']) ?><br>
       </div>
     </div>
   </div>

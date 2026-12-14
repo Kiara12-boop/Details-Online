@@ -64,14 +64,17 @@ include 'includes/frame.php';
   .p-avatar {
     width: 180px; height: 180px; border-radius: 50%;
     background: #ffd0a6; display: flex; align-items: center; justify-content: center;
+    border: 4px solid black;
     overflow: hidden;
   }
 
   .p-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
+  .page { background-color: #ffdbb9; border-radius: 12px;}
+
   .p-input { background: #ffd0a6; border: 2px solid #000; color: #000; border-radius: 12px; height: 42px; }
 
-  .p-input:focus { background: #f7ad6d; box-shadow: none; }
+  .p-input:focus { background: #f7ad6d; }
 
   .p-date { width: 72px; height: 48px; border: 2px solid #000000; background: #ffd0a6; border-radius: 10px; text-align: center; }
 
@@ -87,19 +90,19 @@ include 'includes/frame.php';
   .p-addr { border: 2px solid #000; border-radius: 10px; padding: 10px 14px; flex: 1; }
 
   .p-save {
-    width: 110px; height: 88px; border: 2px solid #8a8e91; border-radius: 12px;
-    background: #fff; font-size: 1.1rem; line-height: 1.2;
+    width: 110px; height: 88px; border: 2px solid #000000; border-radius: 12px;
+    background: #ffd0a6; font-size: 1.1rem; line-height: 1.2;
   }
 </style>
 
 <main class="container-fluid px-3 px-md-4 py-4">
   <?php if ($msg): ?>
-    <div class="alert alert-secondary py-2"><?= htmlspecialchars($msg) ?></div>
+    <div class="alert alert-secondary py-2" style="background-color: #ffc87a ; border-color: #000"><?= htmlspecialchars($msg) ?></div>
   <?php endif; ?>
 
   <form method="POST" enctype="multipart/form-data">
-    <div class="row gy-4 mb-3">
-      <div class="col-md-3 d-flex justify-content-center justify-content-md-start">
+    <div class="row gy-4 mb-3 justify-content-center">
+      <div class="col-md-6 py-4 d-flex  justify-content-md-start page">
         <div class="p-avatar">
           <?php if ($profile['avatar']): ?>
             <img src="<?= htmlspecialchars($profile['avatar']) ?>" alt="Avatar">
@@ -107,26 +110,28 @@ include 'includes/frame.php';
             Profile Picture
           <?php endif; ?>
         </div>
+
+        <div class="px-md-5">
+          <div class="mb-3" style="max-width: 320px;">
+            <label class="form-label fs-5 mb-1">Username:</label>
+            <input type="text" name="username" class="form-control p-input" value="<?= htmlspecialchars($profile['username']) ?>">
+          </div>
+
+          <label class="form-label fs-5 mb-1">Profile Picture:</label>
+          <div>
+            <label class="btn btn-sm btn-light border border-dark me-2" style="cursor:pointer;">
+              Browse... <input type="file" name="avatar" accept=".png,.jpg,.jpeg" class="d-none">
+            </label>
+            <span>PNG, JPG only</span>
+          </div>
+          <div class="small mt-1">File must be less than 5 MB.</div>
+        </div>
       </div>
 
-      <div class="col-md-5">
-        <div class="mb-3" style="max-width: 320px;">
-          <label class="form-label fs-5 mb-1">Username:</label>
-          <input type="text" name="username" class="form-control p-input" value="<?= htmlspecialchars($profile['username']) ?>">
-        </div>
-
-        <label class="form-label fs-5 mb-1">Profile Picture:</label>
-        <div>
-          <label class="btn btn-sm btn-light border border-dark me-2" style="cursor:pointer;">
-            Browse... <input type="file" name="avatar" accept=".png,.jpg,.jpeg" class="d-none">
-          </label>
-          <span>PNG, JPG only</span>
-        </div>
-        <div class="small mt-1">File must be less than 5 MB.</div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="fs-5 mb-2">Age: <?= htmlspecialchars($age) ?></div>
+      <div class="col-md-1"></div>
+            
+      <div class="col-md-4 page px-3 py-2">
+        <div class="fs-5 mt-2">Age: <?= htmlspecialchars($age) ?></div>
 
         <label class="form-label fs-5 mb-1">Birthdate:</label>
         <div class="d-flex gap-2 mb-3">
@@ -145,7 +150,9 @@ include 'includes/frame.php';
       </div>
     </div>
 
-    <div class="row gy-3 mb-4">
+    <br>
+
+    <div class="row page py-2">
       <div class="col-md-5">
         <label class="form-label fs-5 mb-1">Email:</label>
         <input type="email" name="email" class="form-control p-input" value="<?= htmlspecialchars($profile['email']) ?>">
@@ -156,27 +163,32 @@ include 'includes/frame.php';
       </div>
     </div>
 
-    <h2 class="fs-3 fw-normal mb-3">Alamat - alamat Kamu:</h2>
-    <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
-      <div class="d-flex flex-column gap-3 flex-grow-1" style="max-width: 880px;">
-        <?php foreach ($addresses as $i => $a): ?>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fs-4"><?= $i + 1 ?></span>
-            <div class="p-addr">
-              <div class="d-flex justify-content-between align-items-center">
-                <strong><?= htmlspecialchars($a['label']) ?></strong>
-                <?php if ($a['utama']): ?>
-                  <span class="badge text-dark fw-normal" style="background:#c7cfd6;">Alamat Utama</span>
-                <?php endif; ?>
+    <br>
+  
+    <div class="row page py-3">
+      <h2 class="fs-3 fw-normal">Alamat - alamat Kamu: <br></h2>
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3"  >
+          <div class="d-flex flex-column gap-3 flex-grow-1" style="max-width: 880px;">
+            <?php foreach ($addresses as $i => $a): ?>
+              <div class="d-flex align-items-center gap-3">
+                <span class="fs-4"><?= $i + 1 ?></span>
+                <div class="p-addr" style="background-color: #ffd0a6;">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <strong><?= htmlspecialchars($a['label']) ?></strong>
+                    <?php if ($a['utama']): ?>
+                      <span class="fs-5 badge text-dark fw-normal" style="background-color: #fbbb82;">Alamat Utama</span>
+                    <?php endif; ?>
+                  </div>
+                  <input type="text" class="form-control p-input" style="border: none" value="<?= htmlspecialchars($a['detail']) ?>">
+                </div>
               </div>
-              <div><?= htmlspecialchars($a['detail']) ?></div>
-            </div>
+            <?php endforeach; ?>
           </div>
-        <?php endforeach; ?>
-      </div>
 
-      <button type="submit" class="p-save align-self-end">Save<br>Changes</button>
+        <button type="submit" class="p-save align-self-end">Save<br>Changes</button>
+      </div>
     </div>
+
   </form>
 </main>
 

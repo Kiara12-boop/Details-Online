@@ -34,7 +34,7 @@ include 'includes/frame.php';
 
     <div class="row g-3">
       <div class="col-6 col-md-3">
-        <a href="store.php?kategori=flooring" class="  text-dark d-block p-3 border rounded-3 text-center h-100">
+        <a href="store.php?kategori=flooring" class="d-block photo py-3">
           <div class="image-wrapper">
           <img src="http://localhost/works/dets/img/stuff/KK1.jpg" alt="picture">
           </div>
@@ -42,7 +42,7 @@ include 'includes/frame.php';
         </a>
       </div>
       <div class="col-6 col-md-3">
-        <a href="store.php?kategori=wall-panel" class="text-dark d-block p-3 border rounded-3 text-center h-100">
+        <a href="store.php?kategori=wall-panel" class="d-block photo py-3">
           <div class="image-wrapper">
           <img src="http://localhost/works/dets/img/stuff/wall.jpg" alt="picture">
           </div>
@@ -50,7 +50,7 @@ include 'includes/frame.php';
         </a>
       </div>
       <div class="col-6 col-md-3">
-        <a href="store.php?kategori=acc" class="  text-dark d-block p-3 border rounded-3 text-center h-100">
+        <a href="store.php?kategori=acc" class="d-block photo py-3">
           <div class="image-wrapper">
           <img src="http://localhost/works/dets/img/stuff/siku.jpg" alt="picture">
           </div>
@@ -58,7 +58,7 @@ include 'includes/frame.php';
         </a>
       </div>
       <div class="col-6 col-md-3">
-        <a href="store.php?kategori=Lainnya" class="  text-dark d-block p-3 border rounded-3 text-center h-100">
+        <a href="store.php?kategori=Lainnya" class="d-block photo py-3">
           <div class="image-wrapper">
           <img src="http://localhost/works/dets/img/stuff/bracket.jpeg" alt="picture">
           </div>
@@ -72,7 +72,7 @@ include 'includes/frame.php';
     <h3 class="fw-bold fs-3 mb-3">Produk Rekomendasi</h3>
     <div class="row g-4">
       <div class="col-6 col-md-3">
-        <a href="product.php?kode=test1" class="text-dark d-block">
+        <a href="product.php?kode=test1" class="d-block photo py-3">
           <div class="image-wrapper">
             <img src="http://localhost/works/dets/img/stuff/bracket.jpeg">
           </div>
@@ -82,7 +82,7 @@ include 'includes/frame.php';
         </a>
       </div>
       <div class="col-6 col-md-3">
-        <a href="product.php?kode=weld" class="text-dark d-block">
+        <a href="product.php?kode=weld" class="d-block photo py-3">
           <div class="image-wrapper">
             <img src="http://localhost/works/dets/img/stuff/weld.jpeg">
           </div>
@@ -92,7 +92,7 @@ include 'includes/frame.php';
         </a>
       </div>
       <div class="col-6 col-md-3">
-        <a href="product.php?kode=GlueKrisGlue" class="text-dark d-block">
+        <a href="product.php?kode=GlueKrisGlue" class="d-block photo py-3">
           <div class="image-wrapper">
             <img src="http://localhost/works/dets/img/stuff/images.jpeg">
           </div>
@@ -102,7 +102,7 @@ include 'includes/frame.php';
         </a>
       </div>
       <div class="col-6 col-md-3">
-        <a href="product.php?kode=test1" class="text-dark d-block">
+        <a href="product.php?kode=test1" class="d-block photo py-3">
           <div class="image-wrapper">
             <img src="http://localhost/works/dets/img/stuff/Yajo3.jpg">
           </div>
