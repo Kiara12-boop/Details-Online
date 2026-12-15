@@ -15,10 +15,10 @@ switch ($categorySlug) {
     ];
 
       $products = [
-      ['kode' => 'set 1', 'nama' => 'WPC catalog', 'type' => 'WPC', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
-      ['kode' => 'set 2', 'nama' => 'Wallboards set', 'type' => 'Wallboard', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
-      ['kode' => 'set 3', 'nama' => 'Wall-marble catalog', 'type' => 'Wall-marble', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
-      ['kode' => 'set 4', 'nama' => 'Other', 'type' => 'Other', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
+      ['kode' => 'set 1', 'nama' => 'WPC catalog', 'type' => 'WPC', 'panjang_lebar' => 'cm x cm', 'harga' => 200000, 'Image' => 'http://localhost/works/dets/img/stuff/a.jpg'],
+      ['kode' => 'set 2', 'nama' => 'Wallboards set', 'type' => 'Wallboard', 'panjang_lebar' => 'cm x cm', 'harga' => 340000, 'Image' => 'http://localhost/works/dets/img/stuff/Yajo3.jpg'],
+      ['kode' => 'set 3', 'nama' => 'Wall-marble catalog', 'type' => 'Wall-marble', 'panjang_lebar' => 'cm x cm', 'harga' => 150000, 'Image' => 'http://localhost/works/dets/img/stuff/Yajo4.jpg'],
+      ['kode' => 'set 4', 'nama' => 'Other', 'type' => 'Other', 'panjang_lebar' => 'cm x cm', 'harga' => 222333, 'Image' => 'http://localhost/works/dets/img/the_qr.png']
     ];
 
     break;
@@ -32,10 +32,10 @@ switch ($categorySlug) {
     ];
 
       $products = [
-      ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000],
-      ['kode' => 'set 2', 'nama' => 'Siku Besi', 'type' => 'Small', 'panjang_lebar' => '240cm x 3cm', 'harga' => 340000],
-      ['kode' => 'set 3', 'nama' => 'Molding Lis', 'type' => 'Molding', 'panjang_lebar' => '290cm x 6cm', 'harga' => 150000],
-      ['kode' => 'set 4', 'nama' => 'Tree pusher', 'type' => 'Other', 'panjang_lebar' => '180cm x 60cm', 'harga' => 222333]
+      ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000, 'Image' => 'http://localhost/works/dets/img/stuff/siku.jpg'],
+      ['kode' => 'set 2', 'nama' => 'Siku Besi', 'type' => 'Small', 'panjang_lebar' => '300cm x 2cm x 3cm', 'harga' => 340000, 'Image' => 'http://localhost/works/dets/img/stuff/siku.jpg'],
+      ['kode' => 'set 3', 'nama' => 'Molding Lis', 'type' => 'Molding', 'panjang_lebar' => '290cm x 3cm x 6cm', 'harga' => 150000, 'Image' => 'http://localhost/works/dets/img/stuff/weld.jpeg'],
+      ['kode' => 'set 4', 'nama' => 'Welding Rod', 'type' => 'Other', 'panjang_lebar' => '180cm x 1cm', 'harga' => 222333, 'Image' => 'http://localhost/works/dets/img/stuff/weld.jpeg']
     ];
 
     break;
@@ -50,7 +50,7 @@ switch ($categorySlug) {
 
       $products = [
       ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
-      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
+      ['kode' => 'brackets', 'nama' => 'Wall Brackets', 'type' => 'Brackets', 'panjang_lebar' => '5cm x 10cm', 'harga' => 1000, 'Image' => 'http://localhost/works/dets/img/stuff/bracket.jpeg'],
       ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
       ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
     ];
@@ -87,23 +87,23 @@ switch ($categorySlug) {
     'Lainnya'
   ];
 
-  $products = [
+  $products = [      
+      ['kode' => 'set 1', 'nama' => 'WPC catalog', 'type' => 'WPC', 'panjang_lebar' => '25cm x 120cm', 'harga' => 200000, 'Image' => 'http://localhost/works/dets/img/stuff/a.jpg'],
+      ['kode' => 'set 2', 'nama' => 'Wallboards set', 'type' => 'Wallboard', 'panjang_lebar' => '120cm x 243cm', 'harga' => 340000, 'Image' => 'http://localhost/works/dets/img/stuff/Yajo3.jpg'],
+      ['kode' => 'set 3', 'nama' => 'Wall-marble catalog', 'type' => 'Wall-marble', 'panjang_lebar' => '120cm x 290cm', 'harga' => 150000, 'Image' => 'http://localhost/works/dets/img/stuff/Yajo4.jpg'],
+      ['kode' => 'set 4', 'nama' => 'Other', 'type' => 'Other', 'panjang_lebar' => '12cm x 12cm', 'harga' => 222333, 'Image' => 'http://localhost/works/dets/img/the_qr.png'],
+      ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000, 'Image' => 'http://localhost/works/dets/img/stuff/siku.jpg'],
+      ['kode' => 'set 2', 'nama' => 'Siku Besi', 'type' => 'Small', 'panjang_lebar' => '300cm x 2cm x 3cm', 'harga' => 340000, 'Image' => 'http://localhost/works/dets/img/stuff/siku.jpg'],
+      ['kode' => 'set 3', 'nama' => 'Molding Lis', 'type' => 'Molding', 'panjang_lebar' => '290cm x 3cm x 6cm', 'harga' => 150000, 'Image' => 'http://localhost/works/dets/img/stuff/weld.jpeg'],
+      ['kode' => 'set 4', 'nama' => 'Welding Rod', 'type' => 'Other', 'panjang_lebar' => '180cm x 1cm', 'harga' => 222333, 'Image' => 'http://localhost/works/dets/img/stuff/weld.jpeg'],
       ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
-      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
-      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
-      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333],
-      ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
-      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
-      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
-      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => 'cm x cm', 'harga' => 222333],
-      ['kode' => 'set 1', 'nama' => 'Siku Tangga Kayu', 'type' => 'Wood', 'panjang_lebar' => '290cm x 2cm x 2cm', 'harga' => 30000],
-      ['kode' => 'set 2', 'nama' => 'Siku Besi', 'type' => 'Small', 'panjang_lebar' => '240cm x 3cm', 'harga' => 340000],
-      ['kode' => 'set 3', 'nama' => 'Molding Lis', 'type' => 'Molding', 'panjang_lebar' => '290cm x 6cm', 'harga' => 150000],
-      ['kode' => 'set 4', 'nama' => 'Tree pusher', 'type' => 'Other', 'panjang_lebar' => '180cm x 60cm', 'harga' => 222333],
-      ['kode' => 'set 1', 'nama' => 'WPC catalog', 'type' => 'WPC', 'panjang_lebar' => 'cm x cm', 'harga' => 200000],
-      ['kode' => 'set 2', 'nama' => 'Wallboards set', 'type' => 'Wallboard', 'panjang_lebar' => 'cm x cm', 'harga' => 340000],
-      ['kode' => 'set 3', 'nama' => 'Wall-marble catalog', 'type' => 'Wall-marble', 'panjang_lebar' => 'cm x cm', 'harga' => 150000],
-      ['kode' => 'set 4', 'nama' => 'Other', 'type' => 'Other', 'panjang_lebar' => 'cm x cm', 'harga' => 222333]
+      ['kode' => 'brackets', 'nama' => 'Wall Brackets', 'type' => 'Brackets', 'panjang_lebar' => '5cm x 10cm', 'harga' => 1000, 'Image' => 'http://localhost/works/dets/img/stuff/bracket.jpeg'],
+      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => '10cm x 15cm', 'harga' => 150000],
+      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => '20cm x 20cm', 'harga' => 222333],
+      ['kode' => 'vinyl1', 'nama' => 'Vinyl boxes', 'type' => 'Vinyl Plank', 'panjang_lebar' => '29cm x 29cm', 'harga' => 200000],
+      ['kode' => 'spc1', 'nama' => 'SPC boxes type 1', 'type' => 'SPC Flooring', 'panjang_lebar' => '14cm x 19cm', 'harga' => 340000],
+      ['kode' => 'parq1', 'nama' => 'Parquet set 1', 'type' => 'Parquet Kayu', 'panjang_lebar' => '30cm x 13cm', 'harga' => 150000],
+      ['kode' => 'deck1', 'nama' => 'Decking - 1', 'type' => 'WPC Decking', 'panjang_lebar' => '25cm x 25cm', 'harga' => 222333],
   ];
   break;
 }
@@ -246,15 +246,19 @@ include 'includes/frame.php';
       <?php
         $itemType   = (string) ($item['type'] ?? $item['attr_info'] ?? 'Vinyl Plank');
         $itemUkuran = (string) ($item['panjang_lebar'] ?? 'cm x cm');
+        $itemImg    = (string) ($item['Image'] ?? 'http://localhost/works/dets/img/logo.png');
       ?>
       <div
-        class="col-12 col-md-6 product-item"
+        class="col-12 col-md-4 product-item"
         data-type="<?= htmlspecialchars($itemType) ?>"
         data-name="<?= htmlspecialchars($item['nama']) ?>"
         data-price="<?= (int) $item['harga'] ?>"
       >
+        <div class="image-wrapper">
+          <img src="<?= htmlspecialchars($itemImg) ?>" alt="<?= htmlspecialchars($item['nama']) ?>">
+        </div>
+
         <a href="product.php?kode=<?= urlencode($item['kode']) ?>" class="text-decoration-none text-dark d-block">
-          <div class="wire-img-box"></div>
           <div class="product-title"><?= htmlspecialchars($item['nama']) ?></div>
           <span class="product-type-badge"><?= htmlspecialchars($itemType) ?></span>
           <div class="product-meta">

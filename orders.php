@@ -9,7 +9,7 @@ $orders = [
   [
     'order_id'    => 'Order ID 1',
     'status'      => 'Sedang dikirim',
-    'total_harga' => 30.000,
+    'total_harga' => 30000,
     'items'       => [
       [
         'nama'   => 'Siku Kayu Set 1',
@@ -26,20 +26,7 @@ $orders = [
     ]
   ]
 ];
-function buildOrderSteps(string $status): array
-{
-    $normalized = strtolower(trim($status));
-    $isUnpaid   = str_contains($normalized, 'menunggu') || str_contains($normalized, 'belum');
-    $isShipped  = str_contains($normalized, 'kirim') || str_contains($normalized, 'terima');
-    $isReceived = str_contains($normalized, 'terima');
 
-    return [
-        ['label' => 'Pembayaran Dikonfirmasi', 'done' => !$isUnpaid],
-        ['label' => 'Pesanan Dikemas',         'done' => $isShipped || $isReceived],
-        ['label' => 'Sedang Dikirim',          'done' => $isShipped || $isReceived],
-        ['label' => 'Sudah Diterima',          'done' => $isReceived],
-    ];
-}
 
 include 'includes/frame.php';
 ?>
@@ -127,10 +114,10 @@ include 'includes/frame.php';
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
             <span class="fs-3"><?= htmlspecialchars($order['order_id']) ?></span>
-            <small class="text-muted">(klik untuk cek proses)</small>
+            <small>(klik untuk cek proses)</small>
           </div>
           <div class="status-pill">
-            Status: &nbsp;<?= htmlspecialchars($order['status']) ?>
+            Status: <?= htmlspecialchars($order['status']) ?>
           </div>
         </div>
 
